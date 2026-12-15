@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JuleKroken – Julewebshop</title>
+<style>
+:root{--red:#b51f35;--green:#123d2d;--gold:#f4c96b;--cream:#fff8e9}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f7f1e6;color:#183328}
+header{background:linear-gradient(120deg,#0d3024,#1b563d);color:white;padding:22px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:5;box-shadow:0 4px 16px #0002}
+.logo{font-family:Georgia,serif;font-size:28px;font-weight:bold;color:var(--gold)}
+nav a{color:white;text-decoration:none;margin-left:22px;font-weight:bold}
+nav a:hover{color:var(--gold)}
+.hero{text-align:center;padding:72px 20px 66px;color:white;background:linear-gradient(#08291ed9,#08291ed9),radial-gradient(circle at 20% 20%,#397b4d,#092d20);position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✦  ❄  ✧  ❄  ✦";position:absolute;color:#ffffff55;font-size:34px;letter-spacing:24px;white-space:nowrap;top:18px;left:-30px}
+.hero:after{top:auto;bottom:18px;left:auto;right:-30px}
+.hero h1{font: bold clamp(38px,6vw,66px) Georgia,serif;margin:10px 0;color:var(--gold)}
+.hero p{font-size:18px;margin:12px auto 24px;max-width:600px;line-height:1.5}
+.hero a{display:inline-block;background:var(--gold);color:#173629;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:bold}
+main{max-width:1150px;margin:auto;padding:42px 22px 70px}
+.section-title{text-align:center;font: bold 34px Georgia,serif;color:var(--green);margin:0 0 8px}
+.sub{text-align:center;color:#65746a;margin:0 0 30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #18332812;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 30px #18332822}
+.product-art{height:205px;display:grid;place-items:center;background:linear-gradient(145deg,#e6eee5,#f8e9d8);position:relative}
+.bauble{width:122px;height:122px;border-radius:50%;position:relative;display:grid;place-items:center;font-size:40px;color:#ffffffbb;text-shadow:0 2px 5px #0006;cursor:pointer;transition:transform .18s;box-shadow:inset -17px -18px 25px #0006,inset 10px 9px 18px #ffffff8c,inset 0 -3px 8px #0003,0 13px 20px #0003;border:1px solid #ffffff55}
+.bauble:before{content:"";position:absolute;width:29px;height:14px;top:-18px;left:calc(50% - 14px);border:4px solid #c5a45e;border-bottom:0;border-radius:9px 9px 0 0;filter:drop-shadow(0 2px 1px #0004)}
+.bauble:after{content:"";position:absolute;width:17px;height:12px;top:-6px;left:calc(50% - 8px);background:linear-gradient(90deg,#80602c,#f6df9a 35%,#9a752f 70%,#e9cb7c);border-radius:3px 3px 1px 1px;box-shadow:0 2px 3px #0005}
+.bauble:hover{transform:scale(1.09) rotate(-5deg)}
+.bauble .shine{position:absolute;left:17%;top:15%;width:27%;height:43%;border-radius:50%;background:linear-gradient(100deg,#ffffffa8,#ffffff18 65%,transparent);filter:blur(2px);transform:rotate(25deg)}
+.bauble .sparkle{position:absolute;right:20%;bottom:22%;font-size:15px;color:#fff9;text-shadow:0 0 8px #fff}
+.red{background:radial-gradient(ellipse at 28% 20%,#fff 0 2%,#ffb9b9 6%,#f04455 22%,#bd172d 58%,#650b1b 100%)}
+.gold{background:radial-gradient(ellipse at 28% 20%,#fff 0 2%,#fff2b2 6%,#f5c64d 23%,#c58a18 58%,#76500b 100%)}
+.blue{background:radial-gradient(ellipse at 28% 20%,#fff 0 2%,#d5f3ff 6%,#69c4ef 22%,#236c9d 58%,#12344e 100%)}
+.silver{background:radial-gradient(ellipse at 28% 20%,#fff 0 3%,#fff 8%,#dce5eb 24%,#929faa 60%,#4d5964 100%)}
+.green{background:radial-gradient(ellipse at 28% 20%,#fff 0 2%,#c8ffd2 6%,#5abf78 23%,#1e7542 58%,#0b3521 100%)}
+.card-body{padding:18px}
+.card h3{margin:0 0 8px;color:var(--green);font-size:19px}
+.card p{color:#66736b;line-height:1.45;margin:0 0 15px;min-height:42px}
+.buyrow{display:flex;align-items:center;justify-content:space-between}
+.price{font-weight:bold;font-size:19px;color:var(--red)}
+.buy{border:0;border-radius:22px;background:var(--green);color:white;padding:10px 15px;font-weight:bold;cursor:pointer}
+.buy:hover{background:var(--red)}
+.hint{text-align:center;margin:32px 0 0;color:#65746a;font-size:14px}
+.cart-box{margin:46px 0 0;padding:25px;background:#fff;border-radius:18px;box-shadow:0 8px 25px #18332812}
+.cart-box .section-title{font-size:27px}
+.cart-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid #e7ece7}
+.cart-line strong{color:#183328}
+.remove{border:1px solid #b51f35;background:white;color:#b51f35;border-radius:18px;padding:8px 13px;font-weight:bold;cursor:pointer}
+.remove:hover{background:#b51f35;color:white}
+.cart-total{text-align:right;font-size:20px;font-weight:bold;color:#b51f35;margin:18px 0 0}
+.about{margin-top:58px;padding:30px;border-radius:18px;background:#e7eee4;text-align:center;line-height:1.6}
+footer{background:#0d3024;color:#e9f0e9;text-align:center;padding:25px}
+footer span{color:var(--gold)}
+/* Mild, fictional jumpscare overlay */
+.scare{position:fixed;inset:0;background:#090909;z-index:20;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+.scare.show{display:flex;animation:flash .16s steps(2,end) 3}
+@keyframes flash{50%{background:#7b101b}}
+.scare-face{width:min(72vw,390px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,#eee 0 24%,#aaa 56%,#343434 72%);position:relative;box-shadow:0 0 60px #d11;animation:pop .35s cubic-bezier(.1,1.5,.4,1) both}
+@keyframes pop{from{transform:scale(.08) rotate(-20deg)}to{transform:scale(1) rotate(0)}}
+.eye{position:absolute;top:31%;width:20%;height:25%;background:#090909;border-radius:50%;box-shadow:inset 0 0 0 7px #b51f35}
+.eye.left{left:22%}.eye.right{right:22%}
+.mouth{position:absolute;left:35%;top:61%;width:30%;height:25%;background:#17090b;border-radius:50% 50% 45% 45%;border:7px solid #5d1018}
+.scare h2{color:#fff;font: bold clamp(28px,5vw,48px) Georgia,serif;margin:25px 0 8px}
+.scare p{color:#ddd;margin:0 0 20px}
+.close{background:var(--gold);color:#182f24;border:0;border-radius:25px;padding:12px 24px;font-weight:bold;font-size:16px;cursor:pointer}
+@media(max-width:600px){header{flex-direction:column}nav a{margin:0 9px}.hero{padding:58px 18px}.product-art{height:180px}}
+
+.dont-click-section{text-align:center;margin:42px auto 0;padding:26px 18px;background:#fff;border:2px dashed #b51f35;border-radius:18px;max-width:560px;box-shadow:0 8px 25px #18332812}
+.dont-click-section p{margin:0 0 14px;color:#65746a;font-weight:bold}
+.dont-click-button{display:inline-block;background:linear-gradient(145deg,#d92c42,#8f1025);color:#fff;text-decoration:none;font-size:22px;font-weight:900;letter-spacing:2px;padding:16px 34px;border-radius:12px;border:3px solid #f4c96b;box-shadow:0 6px 0 #5c0b19,0 10px 20px #0003;transition:transform .15s,box-shadow .15s}
+.dont-click-button:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 9px 0 #5c0b19,0 14px 24px #0003}
+.dont-click-button:active{transform:translateY(3px);box-shadow:0 2px 0 #5c0b19}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎄 JuleKroken</div>
+  <nav><a href="#butikk">Butikk</a><a href="#om">Om oss</a></nav>
+</header>
+
+<section class="hero">
+  <h1>Velkommen til JuleKroken!</h1>
+  <p>Finn den perfekte julepynten og gjør hjemmet klart for årets koseligste høytid.</p>
+  <a href="#butikk">Se julepynten</a>
+</section>
+
+<main>
+  <section id="butikk">
+    <h2 class="section-title">Årets julefavoritter</h2>
+    <p class="sub">Trykk på en julekule for å se den nærmere … hvis du tør.</p>
+    <div class="products">
+      <article class="card">
+        <div class="product-art"><div class="bauble red" role="button" tabindex="0" aria-label="Trykk på den røde julekula" onclick="triggerScare()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerScare()}"><span class="shine"></span><span class="sparkle">✧</span><span>✦</span></div></div>
+        <div class="card-body"><h3>Rød klassiker</h3><p>En skinnende rød julekule som passer på ethvert tre.</p><div class="buyrow"><span class="price">49 kr</span><button class="buy" onclick="addToCart('Rød klassiker', '49 kr')">Legg i kurv</button></div></div>
+      </article>
+      <article class="card">
+        <div class="product-art"><div class="bauble gold" role="button" tabindex="0" aria-label="Trykk på den gylne julekula" onclick="triggerScare()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerScare()}"><span class="shine"></span><span class="sparkle">✧</span><span>✧</span></div></div>
+        <div class="card-body"><h3>Gullglans</h3><p>Elegant gullfarge som gir juletreet litt ekstra glød.</p><div class="buyrow"><span class="price">59 kr</span><button class="buy" onclick="addToCart('Gullglans', '59 kr')">Legg i kurv</button></div></div>
+      </article>
+      <article class="card">
+        <div class="product-art"><div class="bauble blue" role="button" tabindex="0" aria-label="Trykk på den blå julekula" onclick="triggerScare()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerScare()}"><span class="shine"></span><span class="sparkle">✧</span><span>❄</span></div></div>
+        <div class="card-body"><h3>Vinterblå</h3><p>En frostinspirert julekule med vinterlig stil.</p><div class="buyrow"><span class="price">45 kr</span><button class="buy" onclick="addToCart('Vinterblå', '45 kr')">Legg i kurv</button></div></div>
+      </article>
+      <article class="card">
+        <div class="product-art"><div class="bauble silver" role="button" tabindex="0" aria-label="Trykk på sølvjulekula" onclick="triggerScare()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerScare()}"><span class="shine"></span><span class="sparkle">✧</span><span>✦</span></div></div>
+        <div class="card-body"><h3>Sølvstjerne</h3><p>En sølvfarget favoritt som glitrer fint i lysene.</p><div class="buyrow"><span class="price">55 kr</span><button class="buy" onclick="addToCart('Sølvstjerne', '55 kr')">Legg i kurv</button></div></div>
+      </article>
+      <article class="card">
+        <div class="product-art"><div class="bauble green" role="button" tabindex="0" aria-label="Trykk på den grønne julekula" onclick="triggerScare()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerScare()}"><span class="shine"></span><span class="sparkle">✧</span><span>❋</span></div></div>
+        <div class="card-body"><h3>Skoggrønn</h3><p>En klassisk grønn kule som passer perfekt til jul.</p><div class="buyrow"><span class="price">49 kr</span><button class="buy" onclick="addToCart('Skoggrønn', '49 kr')">Legg i kurv</button></div></div>
+      </article>
+      <article class="card">
+        <div class="product-art"><div class="bauble red" role="button" tabindex="0" aria-label="Trykk på den glitrende julekula" onclick="triggerScare()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();triggerScare()}"><span class="shine"></span><span class="sparkle">✧</span><span>❄</span></div></div>
+        <div class="card-body"><h3>Julestjerne</h3><p>En dekorativ kule med et lite snev av julemag i.</p><div class="buyrow"><span class="price">65 kr</span><button class="buy" onclick="addToCart('Julestjerne', '65 kr')">Legg i kurv</button></div></div>
+      </article>
+    </div>
+    <section class="cart-box"><h2 class="section-title">🛒 Handlekurven din</h2><p class="sub" id="cart-count">Handlekurven er tom.</p><div id="cart-items"></div><p class="cart-total" id="cart-total"></p></section>
+  </section>
+  
+<section class="dont-click-section" aria-label="Hemmelig knapp">
+  <p>Fant du den hemmelige knappen?</p>
+  <a class="dont-click-button"
+     href="https://youtube.com/shorts/DcQzbhOZwTM?si=MJzI9TDRPt4WPX_D"
+     target="_blank" rel="noopener noreferrer">IKKE TRYKK</a>
+</section>
+
+<section class="about" id="om">
+    <h2 class="section-title">Litt ekstra julestemning</h2>
+    <p>Hos JuleKroken finner du pynt som gjør desember litt mer magisk. Takk for at du besøker vår lille julebutikk!</p>
+  </section>
+</main>
+<footer>© 2026 <span>JuleKroken</span> · Laget med juleglede 🎅</footer>
+
+<div class="scare" id="scare" role="dialog" aria-modal="true" aria-labelledby="scare-title">
+  <div class="scare-face" aria-hidden="true"><div class="eye left"></div><div class="eye right"></div><div class="mouth"></div></div>
+  <h2 id="scare-title">BUU! GOD JUL!</h2>
+  <p>Du fant julebutikkens lille hemmelighet 👀</p>
+  <button class="close" onclick="closeScare()">Tilbake til butikken</button>
+</div>
+<script>
+const cart = [];
+function addToCart(name, priceText){
+  const price = Number(priceText.replace(/[^0-9]/g, ''));
+  cart.push({name, price});
+  renderCart();
+}
+function removeFromCart(index){
+  cart.splice(index, 1);
+  renderCart();
+}
+function renderCart(){
+  const list = document.getElementById('cart-items');
+  const count = document.getElementById('cart-count');
+  const total = document.getElementById('cart-total');
+  count.textContent = cart.length ? `Du har ${cart.length} ${cart.length === 1 ? 'vare' : 'varer'} i handlekurven.` : 'Handlekurven er tom.';
+  list.innerHTML = '';
+  cart.forEach((item, index) => {
+    const row = document.createElement('div');
+    row.className = 'cart-line';
+    const name = document.createElement('strong');
+    name.textContent = item.name + ' – ' + item.price + ' kr';
+    const remove = document.createElement('button');
+    remove.className = 'remove';
+    remove.textContent = 'Fjern';
+    remove.addEventListener('click', () => removeFromCart(index));
+    row.append(name, remove);
+    list.appendChild(row);
+  });
+  total.textContent = cart.length ? 'Sum: ' + cart.reduce((sum, item) => sum + item.price, 0) + ' kr' : '';
+}
+function triggerScare(){
+  const overlay = document.getElementById('scare');
+  overlay.classList.add('show');
+  try{
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if(AudioContext){
+      const ctx = new AudioContext();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(65, ctx.currentTime + 0.45);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.55);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.56);
+      osc.onended = () => ctx.close();
+    }
+  }catch(e){}
+}
+function closeScare(){document.getElementById('scare').classList.remove('show')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeScare()});
+</script>
+</body>
+</html>
